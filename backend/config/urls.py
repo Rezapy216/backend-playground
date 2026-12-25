@@ -18,6 +18,7 @@ from django.contrib import admin
 from django.http import JsonResponse
 from django.urls import path
 
+import enrollment.views
 
 # handler function
 def health_page(request):
@@ -27,5 +28,8 @@ def health_page(request):
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('health/', health_page)
+    path('health', health_page),
+    path('students', enrollment.views.student_list),
+    path('students/<int:student_id>', enrollment.views.student_detail),
+    
 ]
