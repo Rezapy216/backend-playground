@@ -1,71 +1,56 @@
-students = [{"id": 1, "name": "Ali"}]
+from .models import Student, Course, Enrollment
 
 
 def list_students():
-    return students
+    return list(Student.objects.values("id", "name"))
 
 
 def get_student(student_id):
-    for student in students:
-        if student.get("id") == student_id:
-            return student
-    return None
+    student = Student.objects.filter(
+        id=student_id
+    ).values("id" ,"name").first()
+    return student
 
 
 def add_student(name):
-    new_student = {"id": students[-1].get("id") + 1, "name": name}
-    students.append(new_student)
-    return new_student
+    new_student = Student.objects.create(name=name)
+    return {"id": new_student.id, "name": new_student.name}
 
 
 # ----------- courses ------------
-courses = [{"id": 1, "title": "Math"}]
-
-
 def list_courses():
-    return courses
+    return list(Course.objects.values("id", "title"))
 
 
 def add_course(title):
-    if len(courses) != 0:
-        new_course = {"id": courses[-1].get("id") + 1, "title": title}
-        courses.append(new_course)
-        return new_course
+        new_course = Course.objects.create(title=title)
+        return {"id": new_course.id, "title": new_course.title}
 
-    new_course = {"id": 1, "title": title}
-    courses.append(new_course)
-    return new_course
 
 
 def get_course(course_id):
-    for course in courses:
-        if course.get("id") == course_id:
-            return course
-    return None
+    course = Course.objects.filter(
+        id=course_id
+    ).values("id", "title").first()
 
-
+    return course
 # ----------- enrollments ------------
-enrollments = []
-
 
 def add_enrollments(student_id, course_id):
-    new_enrollment = {
-        "id": len(enrollments) + 1,
-        "student_id": student_id,
-        "course_id": course_id,
+    new_enrollment = Enrollment.objects.create(
+        student_id=student_id,
+        course_id=course_id
+    )
+    return {
+        "id": new_enrollment.id,
+        "student_id": new_enrollment.student_id,
+        "course_id": new_enrollment.course_id
     }
-    enrollments.append(new_enrollment)
-    return new_enrollment
 
 
 def find_enrollment(student_id, course_id):
-
-    for enrollment in enrollments:
-
-        student = enrollment.get("student_id")
-        course = enrollment.get("course_id")
-
-        if student == student_id and course == course_id:
-            return enrollment
-
-    return None
+    enrollment = Enrollment.objects.filter(
+        course_id=course_id,
+        student_id=student_id
+    ).values("id", "student_id", "course_id").first()
+    return enrollment
