@@ -36,4 +36,5 @@ urlpatterns = [
     path("courses", enrollment.views.course_list),
     # ----------- enrollments ------------
     path("enrollments", enrollment.views.enrollment_list),
+    path("reports/enrollments", enrollment.views.enrollment_report),
 ]

@@ -16,3 +16,7 @@ class CourseCreateForm(forms.Form):
 class EnrollmentCreateForm(forms.Form):
     student_id = forms.IntegerField(min_value=1)
     course_id = forms.IntegerField(min_value=1)
+
+
+class ReportFilterForm(forms.Form):
+    student_id = forms.IntegerField(min_value=1, required=False)

@@ -1,7 +1,7 @@
 from django.db import IntegrityError, transaction
 from . import repositories as repo
 
-# services.py
+
 class NotFoundError(Exception):
     pass
 
@@ -53,8 +53,8 @@ def create_enrollment(student_id, course_id):
         raise NotFoundError({"details": "student or course does not exist"})
 
     if repo.find_enrollment(student_id, course_id):
-        raise DuplicateError({"details": "this enrollment already exists"})    
-    
+        raise DuplicateError({"details": "this enrollment already exists"})
+
     try:
         with transaction.atomic():
             return repo.add_enrollments(student_id, course_id)
@@ -62,3 +62,8 @@ def create_enrollment(student_id, course_id):
         if "unique_student_course" in str(e):
             raise DuplicateError("this enrollment already exists")
         raise
+
+def enrollment_report(student_id=None):
+    report = repo.enrollment_report(student_id)
+    return report
+            

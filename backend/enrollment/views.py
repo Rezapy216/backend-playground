@@ -8,6 +8,7 @@ from .forms import (
     StudentFilterForm,
     CourseCreateForm,
     EnrollmentCreateForm,
+    ReportFilterForm,
 )
 
 import json
@@ -100,3 +101,18 @@ def enrollment_list(request):
             return JsonResponse(
                 {"details": "student or course dose not found"}, status=404
             )
+
+def enrollment_report(request):
+    if request.method == "GET":
+        form = ReportFilterForm(request.GET)
+        
+        if not form.is_valid():
+            return JsonResponse({"errors": form.errors.get_json_data()}, status=422)
+           
+        
+        enrollment_report = services.enrollment_report(form.cleaned_data["student_id"])
+        
+        if not enrollment_report:
+            return JsonResponse({"details": "student dose not found"}, status=404)
+        
+        return JsonResponse({"report": enrollment_report}, status=200)
